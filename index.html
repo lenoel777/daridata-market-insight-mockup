@@ -3,133 +3,180 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DariData — Market Insight Mockup</title>
+<title>DariData — Market Insight Mockup v2</title>
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; }
 :root {
   --bg-primary: #f5f5f7; --bg-secondary: #ffffff; --bg-tertiary: #e5e5e7;
   --border: #d1d1d6; --text-primary: #1d1d1f; --text-secondary: #86868b;
-  --text-tertiary: #aeaeb2; --accent: #0071e3; --success: #34c759;
-  --selected-bg: #e8f4fd; --selected-border: #0071e3;
+  --text-tertiary: #aeaeb2; --accent: #0071e3; --success: #059669;
 }
-body { font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif; background: var(--bg-primary); color: var(--text-primary); line-height: 1.5; padding: 2rem 1rem; max-width: 820px; margin: 0 auto; }
-h2 { font-size: 1.5rem; font-weight: 600; margin-bottom: 0.5rem; }
-h3 { font-size: 1.1rem; font-weight: 600; margin-bottom: 0.25rem; }
-.subtitle { color: var(--text-secondary); margin-bottom: 1.5rem; }
-.section { margin-bottom: 2rem; }
-.options { display: flex; flex-direction: column; gap: 0.75rem; }
-.option { background: var(--bg-secondary); border: 2px solid var(--border); border-radius: 12px; padding: 1rem 1.25rem; cursor: pointer; transition: all .15s ease; display: flex; align-items: flex-start; gap: 1rem; }
-.option:hover { border-color: var(--accent); }
-.option.selected { background: var(--selected-bg); border-color: var(--selected-border); }
-.option .letter { background: var(--bg-tertiary); color: var(--text-secondary); width: 1.75rem; height: 1.75rem; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: .85rem; flex-shrink: 0; }
-.option.selected .letter { background: var(--accent); color: #fff; }
-.option .content p { color: var(--text-secondary); font-size: .85rem; margin: 0; }
-.mockup { background: var(--bg-secondary); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; margin-bottom: 1.5rem; }
-.mockup-header { background: var(--bg-tertiary); padding: .5rem 1rem; font-size: .75rem; color: var(--text-secondary); border-bottom: 1px solid var(--border); }
-.mockup-body { padding: 1.5rem; }
-.placeholder { background: var(--bg-tertiary); border: 2px dashed var(--border); border-radius: 8px; padding: 2rem; text-align: center; color: var(--text-tertiary); }
-.mock-button { background: var(--accent); color: #fff; border: none; padding: .5rem 1rem; border-radius: 6px; font-size: .85rem; cursor: pointer; }
-.mock-input { background: var(--bg-primary); border: 1px solid var(--border); border-radius: 6px; padding: .5rem; width: 100%; }
-footer { color: var(--text-tertiary); font-size: .75rem; text-align: center; margin-top: 2rem; }
+body { font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif; background: var(--bg-primary); color: var(--text-primary); line-height: 1.5; padding: 1.5rem 1rem 3rem; max-width: 880px; margin: 0 auto; }
+h2 { font-size: 1.4rem; font-weight: 700; margin-bottom: .25rem; }
+.subtitle { color: var(--text-secondary); margin-bottom: 1.25rem; font-size: .9rem; }
+.card { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 14px; margin-bottom: 14px; }
+.card h4 { font-size: 13px; font-weight: 600; color: #374151; margin-bottom: 8px; }
+.muted { color: var(--text-secondary); font-size: 12px; }
+.pill { display:inline-block; background:#f3f4f6; border-radius:20px; padding:3px 10px; font-size:11px; color:#4b5563; margin-right:6px;}
+.flexrow { display:flex; gap:12px; flex-wrap:wrap; }
+.flexrow > .card { flex:1; min-width:220px; }
+
+/* tabs */
+.tabbar { display:flex; gap:4px; overflow-x:auto; border-bottom:1px solid var(--border); margin-bottom:16px; -webkit-overflow-scrolling:touch; }
+.tabbtn { flex-shrink:0; padding:10px 14px; font-size:13px; font-weight:500; color:var(--text-secondary); background:none; border:none; border-bottom:3px solid transparent; cursor:pointer; white-space:nowrap; }
+.tabbtn.active { color:var(--accent); border-bottom-color:var(--accent); font-weight:700; }
+.tabpanel { display:none; }
+.tabpanel.active { display:block; }
+
+.badge-default { background:#dcfce7; color:#166534; font-size:10px; padding:2px 8px; border-radius:10px; margin-left:6px; font-weight:700; }
+.mock-button { background: var(--accent); color: #fff; border: none; padding: .55rem 1rem; border-radius: 6px; font-size: .85rem; cursor: pointer; }
+.mock-button.dark { background:#111827; }
+footer { color: var(--text-tertiary); font-size: .72rem; text-align: center; margin-top: 2rem; }
+.src { font-size:10px; color:#9ca3af; margin-top:4px; }
+ul.tight { margin-left: 18px; font-size: 13px; color:#374151; }
+ul.tight li { margin-bottom: 4px; }
+table.cmp { width:100%; font-size:12px; border-collapse: collapse; margin-top:8px; }
+table.cmp th, table.cmp td { text-align:left; padding:6px 8px; border-bottom:1px solid #f0f0f0; }
+table.cmp th { color:#6b7280; font-weight:600; font-size:11px; }
 </style>
 </head>
 <body>
 
-<h2>Market Insight — mockup dashboard</h2>
-<p class="subtitle">DariData &middot; fitur Market Insight (data toko + market intelligence) &middot; dipublikasikan dari sesi brainstorming</p>
+<h2>Market Insight — Dashboard (v2, gabungan 6 pilar)</h2>
+<p class="subtitle">DariData &middot; data toko kamu + market intelligence digabung jadi satu dashboard eksploratif &middot; v2: scope diperluas dari sekadar perbandingan 1 produk</p>
 
-<div class="mockup">
-  <div class="mockup-header">Preview: Halaman Market Insight</div>
-  <div class="mockup-body" style="font-family: -apple-system, sans-serif; background:#fafafa; padding:16px; border-radius:8px;">
+<div class="tabbar" id="tabbar">
+  <button class="tabbtn active" data-tab="rekomendasi">💡 Rekomendasi <span class="badge-default">default</span></button>
+  <button class="tabbtn" data-tab="ringkasan">🌐 Ringkasan Pasar</button>
+  <button class="tabbtn" data-tab="konsumen">📈 Tren Konsumen</button>
+  <button class="tabbtn" data-tab="kompetitor">⚔️ Kompetitor</button>
+  <button class="tabbtn" data-tab="ekspansi">🏗️ Ekspansi &amp; Lokasi</button>
+  <button class="tabbtn" data-tab="supplier">🧾 Supplier &amp; Operasional</button>
+</div>
 
-    <div style="display:flex; gap:12px; margin-bottom:16px; flex-wrap:wrap;">
-      <select class="mock-input" style="flex:1; min-width:180px;">
-        <option>Produk: Kopi Susu Gula Aren</option>
-      </select>
-      <div style="padding:10px 14px; background:#eee; border-radius:6px; font-size:14px; color:#555;">
-        📍 Bantul, Yogyakarta (auto dari profil)
-      </div>
-    </div>
-
-    <div style="background:linear-gradient(135deg,#fff7ed,#fef3c7); border-radius:12px; padding:20px; margin-bottom:16px;">
-      <div style="font-size:13px; color:#92400e; font-weight:600; letter-spacing:.3px;">HARGA KAMU vs RANGE PASAR</div>
-      <div style="display:flex; align-items:baseline; gap:24px; margin-top:8px; flex-wrap:wrap;">
-        <div>
-          <div style="font-size:28px; font-weight:700; color:#1f2937;">Rp27.000</div>
-          <div style="font-size:12px; color:#6b7280;">harga kamu sekarang</div>
-        </div>
-        <div style="font-size:20px; color:#9ca3af;">vs</div>
-        <div>
-          <div style="font-size:22px; font-weight:700; color:#059669;">Rp34.000–39.000</div>
-          <div style="font-size:12px; color:#6b7280;">range pasar sekitar</div>
-        </div>
-      </div>
-      <div style="margin-top:12px; height:10px; background:#fde68a; border-radius:6px; position:relative;">
-        <div style="position:absolute; left:28%; top:-4px; width:3px; height:18px; background:#1f2937; border-radius:2px;"></div>
-        <div style="position:absolute; left:55%; width:30%; top:0; height:10px; background:#059669; border-radius:6px; opacity:.5;"></div>
-      </div>
-      <div style="margin-top:10px; font-size:13px; color:#92400e;">⚠️ Harga kamu di bawah pasar — ada ruang buat naikkan harga</div>
-    </div>
-
-    <div style="display:flex; gap:14px; margin-bottom:16px; flex-wrap:wrap;">
-      <div style="flex:1; min-width:220px; background:#fff; border:1px solid #e5e7eb; border-radius:10px; padding:14px;">
-        <div style="font-size:13px; font-weight:600; color:#374151;">📈 Tren Minat Pencarian (90 hari)</div>
-        <svg width="100%" height="60" viewBox="0 0 200 60" style="margin-top:8px;">
-          <polyline points="0,50 30,45 60,42 90,35 120,30 150,20 180,10 200,8" fill="none" stroke="#059669" stroke-width="2.5"/>
-        </svg>
-        <div style="font-size:12px; color:#059669; font-weight:600;">▲ naik 34% bulan ini</div>
-        <div style="font-size:10px; color:#9ca3af; margin-top:4px;">sumber: [F41] [F52]</div>
-      </div>
-      <div style="flex:1; min-width:220px; background:#fff; border:1px solid #e5e7eb; border-radius:10px; padding:14px;">
-        <div style="font-size:13px; font-weight:600; color:#374151;">📅 Event Mendatang</div>
-        <div style="margin-top:8px; font-size:14px; color:#1f2937;">🌙 Ramadan — <b>23 hari</b></div>
-        <div style="font-size:12px; color:#6b7280; margin-top:2px;">Permintaan kue kering naik ~25% [F18]</div>
-        <button class="mock-button" style="margin-top:10px; font-size:12px; padding:6px 10px;">Lihat rekomendasi stok →</button>
-      </div>
-    </div>
-
-    <div style="background:#fff; border:1px solid #e5e7eb; border-radius:10px; padding:14px; margin-bottom:16px;">
-      <div style="font-size:13px; font-weight:600; color:#374151; margin-bottom:8px;">🗺️ Kompetitor di Sekitarmu</div>
-      <div class="placeholder" style="height:120px; display:flex; align-items:center; justify-content:center; font-size:13px;">
-        [peta heatmap kompetitor — reuse dari Analisis Kawasan]
-      </div>
-    </div>
-
-    <div style="background:#eff6ff; border:1px solid #bfdbfe; border-radius:10px; padding:14px; margin-bottom:16px;">
-      <div style="font-size:13px; font-weight:600; color:#1e3a8a;">💡 Insight Gabungan</div>
-      <p style="font-size:14px; color:#1f2937; margin:8px 0; line-height:1.5;">
-        Produk kamu naik <b>30%</b> tiap Ramadan tahun lalu (data toko kamu), dan pasar kue kering
-        secara umum ikut naik <b>~25%</b> menjelang Ramadan [F18].
-        Pertimbangkan mulai restock pertengahan Februari.
-      </p>
-      <div style="font-size:11px; color:#6b7280;">klik [F18] untuk lihat kutipan &amp; sumber asli</div>
-    </div>
-
-    <div style="text-align:center;">
-      <button class="mock-button" style="background:#111827;">📤 Buat Ringkasan Slide (3–5 insight, siap di-share)</button>
-    </div>
-
+<div class="tabpanel active" id="tab-rekomendasi">
+  <div class="card" style="background:#eff6ff; border-color:#bfdbfe;">
+    <h4>💡 Insight Gabungan Teratas (data toko kamu + 5 tab lain)</h4>
+    <ul class="tight">
+      <li><b>Harga kopi susu kamu (Rp27rb) di bawah range pasar (Rp34-39rb)</b> — ada ruang naik harga tanpa kehilangan pembeli [F52]. <span class="src">lihat di tab Kompetitor</span></li>
+      <li><b>Ramadan 23 hari lagi</b> — permintaan kue kering naik ~25% tahun lalu, dan data toko kamu sendiri naik 30% [F18]. Mulai restock pertengahan Februari. <span class="src">lihat di tab Tren Konsumen</span></li>
+      <li><b>Area Jl. Kaliurang km7 punya daya beli 18% di atas rata-rata kecamatan</b> dengan kompetitor sejenis masih sedikit (2 toko) — kandidat lokasi cabang kedua [F88]. <span class="src">lihat di tab Ekspansi</span></li>
+      <li><b>3 supplier gula aren baru buka di radius 2km</b>, harga 8% lebih murah dari supplier kamu saat ini [F103]. <span class="src">lihat di tab Supplier</span></li>
+    </ul>
+  </div>
+  <div class="card">
+    <h4>Kenapa cuma 4 insight ditampilkan di sini?</h4>
+    <p class="muted">Biar nggak overwhelming — tab ini nunjukin insight dengan confidence tertinggi & paling actionable buat toko kamu spesifik. Detail & sumber lengkap ada di tab masing-masing.</p>
+  </div>
+  <div style="text-align:center;">
+    <button class="mock-button dark">📤 Buat Ringkasan Slide (3–5 insight, siap di-share)</button>
   </div>
 </div>
 
-<div class="section">
-  <h3>Pertanyaan buat kamu</h3>
-  <div class="options">
-    <div class="option" data-choice="priority-a" onclick="this.classList.toggle('selected')">
-      <div class="letter">A</div>
-      <div class="content"><h3>Urutan kartu ini pas</h3><p>Perbandingan harga dulu, baru tren, event, peta, insight gabungan</p></div>
+<div class="tabpanel" id="tab-ringkasan">
+  <div class="card">
+    <h4>🌐 Industri F&amp;B Indonesia — makro</h4>
+    <p style="font-size:13px;">Pasar foodservice Indonesia diproyeksikan tumbuh <b>~12,8%/tahun</b>, mencapai sekitar USD 128,8 miliar di 2031 [F7]. Sektor kafe &amp; restoran tetap jadi segmen dengan repeat-order tertinggi.</p>
+    <div class="src">sumber: riset industri terverifikasi · update terakhir 3 hari lalu</div>
+  </div>
+  <div class="flexrow">
+    <div class="card">
+      <h4>📋 Regulasi Terbaru</h4>
+      <p style="font-size:13px;">Belum ada perubahan tarif pajak UMKM F&amp;B bulan ini. Aturan sertifikasi halal wajib tahap 2 mulai berlaku Okt 2026 [F120].</p>
     </div>
-    <div class="option" data-choice="priority-b" onclick="this.classList.toggle('selected')">
-      <div class="letter">B</div>
-      <div class="content"><h3>Insight gabungan harus di atas</h3><p>Rekomendasi aksi duluan, data pendukung di bawah/bisa di-expand</p></div>
-    </div>
-    <div class="option" data-choice="priority-c" onclick="this.classList.toggle('selected')">
-      <div class="letter">C</div>
-      <div class="content"><h3>Terlalu banyak kartu buat v1</h3><p>Mending mulai dari 2 kartu saja (harga + insight gabungan), sisanya nanti</p></div>
+    <div class="card">
+      <h4>🏭 Struktur Pasar Lokal</h4>
+      <p style="font-size:13px;">Di kecamatanmu: 34 usaha F&amp;B terdaftar, 60% kafe/kedai kopi, kepadatan kompetitor <span class="pill">sedang</span>.</p>
     </div>
   </div>
 </div>
 
-<footer>DariData &middot; Market Insight design mockup &middot; dibuat via Hermes brainstorming companion</footer>
+<div class="tabpanel" id="tab-konsumen">
+  <div class="flexrow">
+    <div class="card">
+      <h4>📈 Tren Minat Pencarian — Kopi Susu Gula Aren (90 hari)</h4>
+      <svg width="100%" height="50" viewBox="0 0 200 50"><polyline points="0,42 30,38 60,35 90,28 120,24 150,15 180,8 200,6" fill="none" stroke="#059669" stroke-width="2.5"/></svg>
+      <div class="muted">▲ naik 34% bulan ini &middot; <span class="src">[F41][F52]</span></div>
+    </div>
+    <div class="card">
+      <h4>📅 Event Mendatang</h4>
+      <p style="font-size:13px;">🌙 Ramadan — <b>23 hari</b>. Permintaan kue kering naik ~25% tahun lalu [F18].</p>
+      <button class="mock-button" style="font-size:12px; padding:6px 10px; margin-top:8px;">Lihat rekomendasi stok →</button>
+    </div>
+  </div>
+  <div class="card">
+    <h4>🎵 Sinyal TikTok &amp; Platform Pesan-Antar</h4>
+    <ul class="tight">
+      <li>Tren "dirty horchata" naik di TikTok lokal, 2 kompetitor sudah menu-kan versi mereka [F133]</li>
+      <li>GoFood: promo diskon ongkir kategori kafe naik 15% dibanding bulan lalu [F140]</li>
+    </ul>
+  </div>
+</div>
+
+<div class="tabpanel" id="tab-kompetitor">
+  <div class="card">
+    <h4>⚔️ Benchmark Harga — Seluruh Menu (bukan cuma 1 produk)</h4>
+    <table class="cmp">
+      <tr><th>Produk</th><th>Harga Kamu</th><th>Range Pasar</th><th>Status</th></tr>
+      <tr><td>Kopi Susu Gula Aren</td><td>Rp27.000</td><td>Rp34.000–39.000</td><td style="color:#92400e;">⚠️ di bawah pasar</td></tr>
+      <tr><td>Americano</td><td>Rp20.000</td><td>Rp18.000–22.000</td><td style="color:#059669;">✓ wajar</td></tr>
+      <tr><td>Croissant</td><td>Rp25.000</td><td>Rp22.000–28.000</td><td style="color:#059669;">✓ wajar</td></tr>
+    </table>
+    <div class="src">sumber: 6 kompetitor radius 2km, [F52][F61][F70]</div>
+  </div>
+  <div class="card">
+    <h4>🗺️ Peta Kompetitor di Sekitarmu</h4>
+    <div style="height:110px; display:flex; align-items:center; justify-content:center; background:#f3f4f6; border-radius:8px; color:#9ca3af; font-size:13px; border:2px dashed var(--border);">
+      [peta heatmap kompetitor]
+    </div>
+  </div>
+</div>
+
+<div class="tabpanel" id="tab-ekspansi">
+  <div class="card">
+    <h4>🏗️ Kelayakan Buka Cabang Baru</h4>
+    <p class="muted" style="margin-bottom:8px;">Isi target area → dapat estimasi modal, omzet, dan skor kelayakan.</p>
+    <table class="cmp">
+      <tr><th>Area kandidat</th><th>Daya beli</th><th>Kompetitor sejenis</th><th>Est. sewa/bulan</th><th>Skor</th></tr>
+      <tr><td>Jl. Kaliurang km7</td><td>+18% vs rata² kecamatan</td><td>2 toko</td><td>Rp6-8jt</td><td style="color:#059669; font-weight:700;">8.2/10</td></tr>
+      <tr><td>Jl. Magelang km5</td><td>+5% vs rata² kecamatan</td><td>5 toko</td><td>Rp9-12jt</td><td>6.0/10</td></tr>
+    </table>
+    <div class="src">sumber: data demografi &amp; kompetitor publik [F88][F91]</div>
+  </div>
+  <div class="card">
+    <h4>💰 Estimasi Modal &amp; Proyeksi Omzet (kandidat teratas)</h4>
+    <ul class="tight">
+      <li>Modal awal (renovasi + alat + deposit sewa): <b>Rp85–120jt</b></li>
+      <li>Proyeksi omzet bulan 1-3: <b>Rp35-50jt/bulan</b> (berdasarkan pola toko sejenis di area serupa)</li>
+      <li>Estimasi break-even: <b>8-11 bulan</b></li>
+    </ul>
+  </div>
+</div>
+
+<div class="tabpanel" id="tab-supplier">
+  <div class="card">
+    <h4>🧾 Direktori Supplier Terdekat</h4>
+    <table class="cmp">
+      <tr><th>Kategori</th><th>Opsi terdekat</th><th>Catatan harga</th></tr>
+      <tr><td>Bahan baku (gula aren)</td><td>3 supplier dalam 2km</td><td style="color:#059669;">8% lebih murah dari supplier saat ini [F103]</td></tr>
+      <tr><td>Packaging</td><td>5 opsi dalam 5km</td><td class="muted">harga stabil 3 bulan terakhir</td></tr>
+      <tr><td>Percetakan/branding</td><td>2 opsi dalam 3km</td><td class="muted">—</td></tr>
+      <tr><td>Jasa pengiriman bulk</td><td>Gosend/Lalamove + 1 lokal</td><td class="muted">lokal 10% lebih murah untuk >20kg</td></tr>
+    </table>
+  </div>
+</div>
+
+<footer>DariData &middot; Market Insight dashboard mockup v2 &middot; dibuat via Hermes brainstorming companion</footer>
+
+<script>
+document.querySelectorAll('.tabbtn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tabbtn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tabpanel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+  });
+});
+</script>
 </body>
 </html>
